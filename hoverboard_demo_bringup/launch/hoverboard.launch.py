@@ -47,7 +47,7 @@ def generate_launch_description():
 
     teleop_twist_joy_config_file = PathJoinSubstitution(
         [
-            FindPackageShare("hoverboard_demo_bringup"), "config", "ps4.config.yaml",
+            FindPackageShare("athena_nav"), "config", "xbox.config.yaml",
         ]
     )
 
@@ -107,7 +107,7 @@ def generate_launch_description():
         robot_state_pub_node,
         joint_state_broadcaster_spawner,
         robot_controller_spawner,
-        rviz_node,
+        #rviz_node,
         joy_node,
         teleop_twist_joy_node,
     ])
