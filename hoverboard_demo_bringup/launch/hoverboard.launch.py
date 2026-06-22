@@ -98,7 +98,19 @@ def generate_launch_description():
         name='teleop_twist_joy_node',
         parameters=[teleop_twist_joy_config_file],
         remappings=[
-            ('/cmd_vel', '/hoverboard_base_controller/cmd_vel_unstamped'),
+            ('/cmd_vel', '/cmd_vel_old'),
+        ]
+    )
+
+    # 2. A PONTE: Converte Twist para TwistStamped adicionando o Header do Jazzy
+    twist_stamper_node = Node(
+        package='twist_stamper',
+        executable='twist_stamper',
+        name='twist_stamper_node',
+        parameters=[{'frame_id': 'base_link'}],
+        remappings=[
+            ('/cmd_vel_in', '/cmd_vel_old'),
+            ('/cmd_vel_out', '/hoverboard_base_controller/cmd_vel'),
         ]
     )
 
@@ -110,4 +122,5 @@ def generate_launch_description():
         #rviz_node,
         joy_node,
         teleop_twist_joy_node,
+        twist_stamper_node
     ])
